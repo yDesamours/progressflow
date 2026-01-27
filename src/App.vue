@@ -5,9 +5,7 @@ const page = ref('home')
 </script>
 
 <template>
-  <main>
-    <RouterView />
-  </main>
+  <RouterView />
 </template>
 
 <style scoped>

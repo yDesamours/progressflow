@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import type { Project, ProjectStorage } from '@/domain/project'
-import { computed, ref } from 'vue'
+import { computed, ref, toRaw } from 'vue'
 
 export const useProjectStore = defineStore('projects', () => {
   const projects = ref<Project[]>([])
@@ -15,8 +15,10 @@ export const useProjectStore = defineStore('projects', () => {
 
   async function addProject(project: Project) {
     if (!storage.value) return
-    await storage.value.addProject(project)
-    projects.value.push(project)
+
+    const clean = structuredClone(toRaw(project))
+    await storage.value.addProject(clean)
+    projects.value.push(clean)
   }
 
   async function deleteProject(id: string) {

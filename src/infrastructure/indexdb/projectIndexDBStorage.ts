@@ -1,36 +1,12 @@
 import type { Project, ProjectStorage } from '@/domain/project'
 
-class IndexedDBStorage implements ProjectStorage {
-  private db!: IDBDatabase
+export default class IndexedDBStorage implements ProjectStorage {
+  private db: IDBDatabase
   private readonly dbName = 'progressView'
   private readonly version = 1
 
-  async init(): Promise<void> {
-    return new Promise((resolve, reject) => {
-      const request = indexedDB.open(this.dbName, this.version)
-
-      request.onupgradeneeded = () => {
-        const db = request.result
-
-        if (!db.objectStoreNames.contains('projects')) {
-          const store = db.createObjectStore('projects', {
-            keyPath: 'id',
-          })
-
-          store.createIndex('by_title', 'title', { unique: true })
-          store.createIndex('by_created_on', 'createdOn')
-        }
-      }
-
-      request.onsuccess = () => {
-        this.db = request.result
-        resolve()
-      }
-
-      request.onerror = () => {
-        reject(request.error)
-      }
-    })
+  constructor(db: IDBDatabase) {
+    this.db = db
   }
 
   addProject(project: Project): Promise<string> {
@@ -40,6 +16,7 @@ class IndexedDBStorage implements ProjectStorage {
 
       const id = crypto.randomUUID()
       project.id = id
+      console.log(project)
       const request = store.add(project)
 
       request.onsuccess = () => resolve(id)
@@ -71,5 +48,3 @@ class IndexedDBStorage implements ProjectStorage {
     })
   }
 }
-
-export const storage = new IndexedDBStorage()

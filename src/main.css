@@ -11,5 +11,16 @@
 }
 
 body {
-  margin-inline: calc(100% / 30);
+  margin-inline: 20px;
+  margin-block: 10px;
+  background-image: url('/public/bg5.png');
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+#app {
+  display: flex;
+  flex-direction: row;
+  gap: 4px;
 }

@@ -3,7 +3,12 @@ export interface Project {
   title: string
   description?: string
   type: ProjectType
-  createdOn: Date
+  createdOn: Date | null
+  unit: string
+  totalEffort: number
+  frequency: string
+  deadline: Date | null
+  category: string
 }
 
 export type ProjectType = 'marathon' | 'step' | 'habits'

@@ -3,7 +3,8 @@ import App from './App.vue'
 import { vueRouter } from './routes'
 import './main.css'
 import { createPinia } from 'pinia'
-import { storage } from './infrastructure/indexdb/projectIndexDBStorage'
+import { ProjectRepository, projectCategory, database } from './infrastructure/indexdb/index'
+
 import { useProjectStore } from './stores/projectStore'
 
 async function bootstrap() {
@@ -14,9 +15,9 @@ async function bootstrap() {
   app.use(router)
   app.use(pinia)
 
-  await storage.init()
+  const db = await database.open()
   const projectStore = useProjectStore()
-  await projectStore.init(storage)
+  await projectStore.init(new ProjectRepository(db))
 
   app.mount('#app')
 }
